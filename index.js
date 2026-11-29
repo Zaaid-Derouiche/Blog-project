@@ -5,13 +5,27 @@ const app = express();
 // Middleware natif pour lire le JSON pour recuperer body(JSON) des requetes
 app.use(express.json());
 
+// Configurer SEQUELIZE
+const sequelize = require("../Blog-project/models/db");
+async function startServer() {
+  try {
+    await sequelize.authenticate();
+
+    console.log("Connexion à la base réussie.");
+
+    app.listen(3210, () => {
+      console.log("Server running on port 3210");
+    });
+  } catch (error) {
+    console.error("Impossible de se connecter :", error);
+    process.exit(1);
+  }
+}
+
+startServer();
+
 // Importation des routes
 const userRoutes = require("./routes/userRoutes");
 
 // Enregistrement des routes
 app.use("/api/users", userRoutes);
-
-// Démarrage du serveur
-app.listen(3210, () => {
-  console.log("Server running on port 3210");
-});
