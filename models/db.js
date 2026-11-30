@@ -4,7 +4,7 @@ const config = require("../config/config");
 const dbConfig = config.development;
 // Constructeur Sequelize
 const sequelize = new Sequelize(
-  dbConfig.name,
+  dbConfig.database,
   dbConfig.username,
   dbConfig.password,
   {
