@@ -5,11 +5,13 @@ const app = express();
 // Middleware natif pour lire le JSON pour recuperer body(JSON) des requetes
 app.use(express.json());
 
-// Configurer SEQUELIZE
-const sequelize = require("../Blog-project/models/db");
+// 2. Importation de Sequelize et des modèles initialisés
+
+const db = require("../Blog-project/models");
+
 async function startServer() {
   try {
-    await sequelize.authenticate();
+    await db.sequelize.authenticate();
 
     console.log("Connexion à la base réussie.");
 

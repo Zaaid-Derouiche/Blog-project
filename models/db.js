@@ -1,12 +1,18 @@
 const { Sequelize } = require("sequelize");
 const config = require("../config/config");
 
+const dbConfig = config.development;
 // Constructeur Sequelize
-const sequelize = new Sequelize(config.name, config.username, config.password, {
-  port: Number(config.port),
-  host: config.host,
-  dialect: "postgres",
-  logging: false,
-});
+const sequelize = new Sequelize(
+  dbConfig.name,
+  dbConfig.username,
+  dbConfig.password,
+  {
+    port: Number(dbConfig.port),
+    host: dbConfig.host,
+    dialect: "postgres",
+    logging: false,
+  },
+);
 
 module.exports = sequelize;

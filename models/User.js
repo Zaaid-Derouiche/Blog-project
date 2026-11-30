@@ -2,20 +2,16 @@
 
 const { Model } = require("sequelize");
 
-module.exports = (Sequelize, DataTypes) => {
+module.exports = (sequelize, DataTypes) => {
   class User extends Model {
     static associate({ Article, Commentaire, Favorie }) {
       this.hasMany(Article, {
         foreignKey: "user_id",
         as: "articles",
-        onUpdate: "CASCADE",
-        onDelete: "CASCADE",
       });
       this.hasMany(Commentaire, {
         foreignKey: "user_id",
         as: "commentaires",
-        onUpdate: "CASCADE",
-        onDelete: "CASCADE",
       });
       this.belongsToMany(Article, {
         through: Favorie,
