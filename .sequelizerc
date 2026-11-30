@@ -1,0 +1,9 @@
+const path = require("path");
+
+// Pour que Sequelize CLI connait chemin de chaque folder
+module.exports = {
+  config: path.resolve("config", "config.js"),
+  "models-path": path.resolve("models"),
+  "seeders-path": path.resolve("seeders"),
+  "migrations-path": path.resolve("migrations"),
+};
